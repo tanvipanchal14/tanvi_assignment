@@ -1,13 +1,101 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import "tailwindcss";
+
+/* Theme tokens */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --bg: #fbfcfe;
+  --card-surface: #ffffff;
+  --muted: #8a89a6;
+  --navy: #1e1740;
+  --blue: #1f6eff;
+  --pink: #ff5976;
+  --card-radius: 20px;
+  --card-shadow: 0 28px 60px rgba(32,34,69,0.07);
+  --overlap: 180px; /* how much next card overlaps previous */
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Global */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* helpers */
+.surface { background: var(--card-surface); }
+.navy { color: var(--navy); }
+.muted { color: var(--muted); }
+
+.frame {
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden; /* ensure content stays inside */
+}
+
+/* inner mock frame */
+.inner-frame {
+  background: #fbfbfd;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: inset 0 0 0 14px rgba(242,242,246,0.9);
+}
+
+/* gradients */
+.grad-pink { background: linear-gradient(180deg,#ff7b97 0%,#ff5976 100%); }
+.grad-blue { background: linear-gradient(180deg,#2f7bff 0%,#1f6eff 100%); }
+
+/* CTA */
+.cta {
+  background: var(--blue);
+  color: white;
+  border-radius: 12px;
+  padding: 14px 30px;
+  display:inline-block;
+  text-align:center;
+  min-width:220px;
+  font-weight:600;
+  box-shadow: 0 6px 18px rgba(31,110,255,0.16);
+}
+
+/* stacked card sizing & overlap */
+.stack-card {
+  /* make each card nearly full viewport height so it visually fills screen */
+  min-height: calc(100vh - 140px);
+  box-sizing: border-box;
+  padding: 40px; /* inner spacing */
+  margin-bottom: calc(-1 * var(--overlap)); /* creates overlap when stacked */
+  border-radius: var(--card-radius);
+}
+
+/* visual entrance */
+.card-inview {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition: transform 650ms cubic-bezier(.16,.84,.4,1), opacity 520ms ease;
+}
+
+/* initial state (subtle drop) */
+.card-init {
+  transform: translateY(28px) scale(.998);
+  opacity: 0;
+}
+
+/* Footer/ testimonial spacing */
+.testimonial-spot {
+  padding-top: calc(var(--overlap) + 80px);
+  padding-bottom: 140px;
+}
+
+/* text sizes tuned for desktop */
+h2 { font-size: 48px; line-height: 1.02; }
+h3 { font-size: 40px; line-height: 1.05; }
+
+/* responsive */
+@media (max-width: 1200px) {
+  .stack-card { padding: 28px; min-height: calc(100vh - 120px); margin-bottom: calc(-0.75 * var(--overlap)); }
+  h2 { font-size: 40px; }
+  h3 { font-size: 34px; }
 }
