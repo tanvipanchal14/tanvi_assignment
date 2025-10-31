@@ -27,7 +27,7 @@ It recreates a smooth scroll-based card UI similar to the “Speak Tutor” inte
 
 1. Clone this repo:
    ```bash
-   git clone https://github.com/<your-username>/tanvi_assignment.git
+   git clone https://github.com/tanvipanchal14/tanvi_assignment.git
    cd tanvi_assignment
 
 # Folder Structure 
